@@ -27,7 +27,7 @@ const POWERSHELL_TRANSFORMS = {
   'add after': (input, insert) => `-replace '(.*?)${input}(.*)', '$1${input}${insert}$2'`
 };
 
-export default {
+const constants = {
   TRANSFORM_TYPES: [
     'remove',
     'remove all',
@@ -47,3 +47,5 @@ export default {
   POWERSHELL_TRANSFORMS,
   APP_TITLE
 };
+
+export default constants;
