@@ -3,31 +3,36 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "core-js": "^3.6.1",
-    "react": "^16.12.0",
-    "react-app-polyfill": "^1.0.5",
-    "react-dom": "^16.12.0",
-    "react-scripts": "3.2.0"
+    "core-js": "^3.51.0",
+    "react": "^19.3.1",
+    "react-app-polyfill": "^3.0.0",
+    "react-dom": "^19.3.1",
+    "workbox-core": "7.4.1",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": "react-app"
+    "start": "parcel public/index.html --port 3000 --no-autoinstall",
+    "build": "parcel build public/index.html --dist-dir build --no-autoinstall --no-source-maps && node scripts/copy-public.cjs",
+    "test": "node --test"
   },
   "browserslist": {
     "production": [
       ">0.2%",
       "not dead",
-      "not op_mini all"
+      "not op_mini all",
+      "Safari 15.6"
     ],
     "development": [
       "last 1 chrome version",
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "parcel": "2.16.4",
+    "@parcel/service-worker": "2.16.4",
+    "@parcel/packager-raw-url": "2.16.4",
+    "@parcel/transformer-webmanifest": "2.16.4"
   }
 }
